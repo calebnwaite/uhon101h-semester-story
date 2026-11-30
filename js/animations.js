@@ -34,7 +34,10 @@
       if (!en.isIntersecting) return;
       var t = en.target;
       t.classList.add("in");
-      if (t.classList.contains("story-section")) animateCounters(t);
+      if (t.classList.contains("story-section")) {
+        [].slice.call(t.querySelectorAll(".reveal")).forEach(function (r) { r.classList.add("in"); });
+        animateCounters(t);
+      }
       io.unobserve(t);
     });
   }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
