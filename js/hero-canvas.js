@@ -20,12 +20,17 @@
 
     // Sample the word's shape from an offscreen canvas.
     var off = document.createElement("canvas");
-    var fs = Math.min(w / (word.length * 0.78), h * 0.34);
-    off.width = w; off.height = Math.round(fs * 1.4);
+    var spaced = word.split("").join(" ");
     var o = off.getContext("2d");
-    o.font = "900 " + fs + "px Georgia, 'Times New Roman', serif";
+    var family = "px Georgia, 'Times New Roman', serif";
+    o.font = "900 100" + family;
+    // Fit the whole word inside 85% of the width (clears the side nav dots), capped by height.
+    var fs = Math.min(w * 0.85 / (o.measureText(spaced).width / 100), h * 0.34);
+    off.width = w; off.height = Math.round(fs * 1.4);
+    o = off.getContext("2d");
+    o.font = "900 " + fs + family;
     o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#fff";
-    o.fillText(word.split("").join(" "), w / 2, off.height / 2);
+    o.fillText(spaced, w / 2, off.height / 2);
     var data = o.getImageData(0, 0, off.width, off.height).data;
     var step = small ? 7 : 6, targets = [];
     for (var y = 0; y < off.height; y += step)
@@ -52,7 +57,7 @@
       var x = p.x0 + (p.tx - p.x0) * k, y = p.y0 + (p.ty - p.y0) * k;
       if (k >= 1) { x += Math.sin(t * 1.3 + p.ph) * 1.2; y += Math.cos(t * 1.1 + p.ph) * 1.2; }
       ctx.fillStyle = p.c;
-      ctx.globalAlpha = 0.35 + 0.65 * k;
+      ctx.globalAlpha = 0.3 + 0.55 * k;
       ctx.fillRect(x, y, p.size, p.size);
     }
     raf = requestAnimationFrame(frame);
