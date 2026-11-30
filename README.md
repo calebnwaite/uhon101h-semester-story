@@ -4,12 +4,11 @@ A one-page scrolling site (plain HTML/CSS/JS, no build step) for the Honors Peer
 
 ## Where to put your text
 
-Open **`content.js`** and replace each `PASTE CALEB'S TEXT HERE ...` with your own writing. Nothing else needs editing.
+Open **`content.js`** and edit your writing. Nothing else needs editing.
 
 - `hero.name`, `hero.subtitle` — your name and subtitle
 - `sections[0..4].text` — Purpose, Ownership, Wellbeing, Engagement, Relationships reflections
 - `power.text` — the POWER reflection; `power.highlighted` — the letter that glows (`"P"`, `"O"`, `"W"`, `"E"` or `"R"`); `power.dimensions[].name` — type the official name for each letter
-- `closing.text` — closing words
 - `counters` — optional numbers in the hero (real numbers only; `null` hides one)
 
 Tips: keep the quotes around each text; write `\n\n` for a paragraph break; write `\"` for a double quote inside your text. Your words are shown exactly as typed.
@@ -29,7 +28,7 @@ node serve.js 8000
 
 Then open http://127.0.0.1:8000/ (it only listens on your own computer). Press Ctrl+C to stop. If you have Python instead: `python -m http.server 8000 --bind 127.0.0.1`.
 
-Add `?shot=relationships` (or `power`, `closing`, ...) to the address to jump to a section with all animations already revealed.
+Add `?shot=relationships` (or `power`, ...) to the address to jump to a section with all animations already revealed.
 
 ## Publish on GitHub Pages
 

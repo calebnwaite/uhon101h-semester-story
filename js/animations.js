@@ -47,6 +47,8 @@
   });
   // Collage and POWER cards reveal when their own box is visible.
   [].slice.call(document.querySelectorAll(".visual")).forEach(function (v) { io.observe(v); });
+  // Sign-off fades in when it scrolls into view.
+  var foot = document.querySelector(".site-footer"); if (foot) io.observe(foot);
   // Hero counters count up right away.
   animateCounters(document.querySelector(".hero"));
 

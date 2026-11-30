@@ -35,7 +35,6 @@
       if (chunk.trim()) { var p = el("p", "reveal", chunk.trim(), parent); p.style.whiteSpace = "pre-line"; }
     });
   }
-  function isPlaceholder(t) { return /PASTE/.test(t); }
 
   /* ---------- line-drawing icons (decorative) ---------- */
   var ICONS = {
@@ -46,8 +45,7 @@
       "M55 140 H110 L130 105 L160 185 L180 140 H245"],
     engagement: ["M150 80 L70 150 L110 230 L190 230 L230 150 Z", "M150 80 L110 230 M150 80 L190 230 M70 150 L230 150",
       "M143 80 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0", "M63 150 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0", "M223 150 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0",
-      "M103 230 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0", "M183 230 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"],
-    closing: ["M30 120 L150 60 L270 120 L150 180Z", "M80 148 V205 C110 235 190 235 220 205 V148", "M270 120 V190"]
+      "M103 230 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0", "M183 230 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"]
   };
   function iconVisual(key) {
     var wrap = el("div", "visual reveal icon-visual");
@@ -216,7 +214,7 @@
     el("p", "eyebrow reveal", "Chapter " + cfg.number + " · " + cfg.theme, box);
     var h = el("h2", "reveal", cfg.theme, box); h.id = cfg.id + "-h";
     if (cfg.question) el("p", "question reveal", cfg.question, box);
-    var body = el("div", "body-text" + (isPlaceholder(cfg.text) ? " is-placeholder" : ""), null, box);
+    var body = el("div", "body-text", null, box);
     paragraphs(cfg.text, body);
   }
 
@@ -239,8 +237,8 @@
       var l = el("span", "hero-letter", ch, letters); l.style.setProperty("--i", i);
     });
     el("h1", null, h.title, inner).id = "hero-h";
-    el("p", "hero-name" + (isPlaceholder(h.name) ? " is-placeholder" : ""), h.name, inner);
-    el("p", "hero-sub" + (isPlaceholder(h.subtitle) ? " is-placeholder" : ""), h.subtitle, inner);
+    el("p", "hero-name", h.name, inner);
+    el("p", "hero-sub", h.subtitle, inner);
     var shown = (C.counters || []).filter(function (c) { return typeof c.value === "number"; });
     if (shown.length) {
       var ul = el("ul", "counters", null, inner);
@@ -270,21 +268,12 @@
   ps.inner.appendChild(powerVisual(p));
   textBlock(p, ps.inner);
 
-  var c = C.closing;
-  var cs = el("section", "story-section closing", null, main);
-  cs.id = c.id; cs.setAttribute("aria-labelledby", c.id + "-h");
-  var cin = el("div", "section-inner closing-inner", null, cs);
-  cin.appendChild(iconVisual("closing"));
-  var cbox = el("div", "text-block", null, cin);
-  el("p", "eyebrow reveal", "Chapter " + c.number + " · " + c.theme, cbox);
-  el("h2", "reveal", c.heading, cbox).id = c.id + "-h";
-  var cbody = el("div", "body-text" + (isPlaceholder(c.text) ? " is-placeholder" : ""), null, cbox);
-  paragraphs(c.text, cbody);
-  el("footer", "site-footer", c.footer, cs);
+  /* sign-off: name and subtitle come from hero in content.js */
+  el("footer", "site-footer reveal", C.hero.name + " · " + C.hero.subtitle, main);
 
   /* side timeline: one dot per section */
   var items = [{ id: "top", label: "Start" }].concat(C.sections.map(function (x) { return { id: x.id, label: x.theme }; }),
-    [{ id: p.id, label: p.theme }, { id: c.id, label: c.theme }]);
+    [{ id: p.id, label: p.theme }]);
   var ul = el("ul", null, null, timeline);
   items.forEach(function (it) {
     var li = el("li", null, null, ul);

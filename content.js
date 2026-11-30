@@ -1,6 +1,5 @@
 /*
  * ALL EDITABLE TEXT LIVES HERE.
- * Anything still saying "PASTE ..." is waiting for your text or photo info.
  * - Keep the quotes. If your text has a double quote ("), write \" instead.
  * - Paragraph break: write \n\n where the break goes.
  * - Text is shown exactly as written here.
@@ -84,13 +83,6 @@ window.SITE_CONTENT = {
       { letter: "R", name: "Relationships" }
     ],
     text: "I think that the Relationships section of Student POWER resonated the most with me because of how many new people I’ve met in college. The first example I have is my roommate, Jameson. Getting to know him has been one of the most valuable college relationships I’ve developed from a friend’s perspective. Another big piece of this was helping him get to know tons of new people here in Nebraska. Being from Lincoln, I think this helped both our relationship and his relationships outside of our own. I also have made relationships with my professors over the semester. Getting to know Dr. Polsly at Husker AI and talking to some of the TAs in computer science have proved to be valuable relationships to my education. I think that all of these relationships prove that relationship building has been the most important skill to my success as a freshman this year in college."
-  },
-
-  closing: {
-    number: 7, id: "closing", theme: "Closing",
-    heading: "Thank you",
-    text: "PASTE CALEB'S TEXT HERE — closing thoughts",
-    footer: "UHON 101H · Honors Peer Mentoring · University of Nebraska–Lincoln"
   },
 
   /*
