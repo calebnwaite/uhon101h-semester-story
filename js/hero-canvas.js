@@ -32,17 +32,17 @@
     o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#fff";
     o.fillText(spaced, w / 2, off.height / 2);
     var data = o.getImageData(0, 0, off.width, off.height).data;
-    var step = small ? 7 : 6, targets = [];
+    var step = small ? 3 : 6, targets = [];
     for (var y = 0; y < off.height; y += step)
       for (var x = 0; x < off.width; x += step)
         if (data[(y * off.width + x) * 4 + 3] > 128) targets.push([x, y]);
-    var max = small ? 450 : 900;
+    var max = 900;
     while (targets.length > max) targets.splice(Math.floor(Math.random() * targets.length), 1);
-    var top = h * 0.2;
+    var top = h * (small ? 0.12 : 0.2);
     particles = targets.map(function (t, i) {
       var a = Math.random() * Math.PI * 2, r = Math.max(w, h) * (0.5 + Math.random() * 0.5);
       return { x0: w / 2 + Math.cos(a) * r, y0: h / 2 + Math.sin(a) * r, tx: t[0], ty: t[1] + top,
-        delay: Math.random() * 0.8, size: 1.6 + Math.random() * 1.8, c: COLORS[i % 3 === 0 ? 1 : (i % 7 === 0 ? 2 : 0)], ph: Math.random() * 6.28 };
+        delay: Math.random() * 0.8, size: (small ? 2.2 : 1.6) + Math.random() * 1.8, c: COLORS[i % 3 === 0 ? 1 : (i % 7 === 0 ? 2 : 0)], ph: Math.random() * 6.28 };
     });
   }
 
