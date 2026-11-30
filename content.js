@@ -10,8 +10,8 @@ window.SITE_CONTENT = {
 
   hero: {
     title: "My First Semester",
-    name: "PASTE CALEB'S TEXT HERE — your name",
-    subtitle: "PASTE CALEB'S TEXT HERE — subtitle (e.g. course, semester)",
+    name: "Caleb Waite",
+    subtitle: "UHON 101H · Fall 2026",
     scrollHint: "Scroll to begin",
     letters: "POWER"                                   // letters assembled in the hero (keep 5)
   },
@@ -97,13 +97,15 @@ window.SITE_CONTENT = {
    * PHOTOS for the Relationships collage.
    * Put image files in assets/photos/ and list them here.
    * Leave `file` empty ("") to show a "Photo placeholder" tile.
-   * Recommended: JPG, about 1200px on the long side, under 400 KB each.
+   * Recommended: JPG, about 1600px on the long side, under 500 KB each. width/height = pixel size (avoids layout shift).
    * alt = describe the photo for screen readers. caption = text under the polaroid.
    */
   photos: [
-    { file: "", alt: "PASTE ALT TEXT — photo of roommate Jameson", caption: "Jameson" },
-    { file: "", alt: "PASTE ALT TEXT — photo of friends", caption: "Friends" },
-    { file: "", alt: "PASTE ALT TEXT — photo from Husker AI", caption: "Husker AI" },
-    { file: "", alt: "PASTE ALT TEXT — photo from Raikes School Ambassador", caption: "Raikes School Ambassador" }
+    { file: "photo-1.jpg", width: 1200, height: 1600, alt: "Challenge course at the Leadership Training Center", caption: "Challenge course" },
+    { file: "photo-2.jpg", width: 1200, height: 1600, alt: "Friends at a Nebraska football game", caption: "Game day" },
+    { file: "photo-3.jpg", width: 1200, height: 1600, alt: "Poker night in the lounge", caption: "Poker night" },
+    { file: "photo-4.jpg", width: 1600, height: 1200, alt: "Birthday celebration with friends", caption: "Birthday celebration" },
+    { file: "photo-5.jpg", width: 1200, height: 1600, alt: "Mirror selfie in matching striped overalls", caption: "Matching overalls" },
+    { file: "photo-6.jpg", width: 1200, height: 1600, alt: "Hanging out in an open workspace", caption: "Hanging out" }
   ]
 };

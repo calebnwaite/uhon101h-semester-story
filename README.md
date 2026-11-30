@@ -16,8 +16,8 @@ Tips: keep the quotes around each text; write `\n\n` for a paragraph break; writ
 
 ## Where to put photos
 
-1. Copy images into `assets/photos/` (JPG, about 1200 px on the long side, under 400 KB each).
-2. In `content.js`, edit the `photos` list: set `file` (e.g. `"me-and-mentor.jpg"`), `alt` (describes the photo for screen readers) and `caption`. Leave `file` as `""` to keep the placeholder tile. Add or remove entries freely.
+1. Copy images into `assets/photos/` (JPG, about 1600 px on the long side, under 500 KB each).
+2. In `content.js`, edit the `photos` list: set `file` (e.g. `"me-and-mentor.jpg"`), `width` and `height` (the image's pixel size, optional but stops layout shift), `alt` (describes the photo for screen readers) and `caption`. Leave `file` as `""` to keep the placeholder tile. Add or remove entries freely.
 
 ## Preview on your computer
 

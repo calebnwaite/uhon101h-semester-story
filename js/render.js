@@ -166,6 +166,7 @@
       img.src = "assets/photos/" + photo.file;
       img.alt = photo.alt || "";
       img.loading = "lazy";
+      if (photo.width && photo.height) { img.width = photo.width; img.height = photo.height; }
       img.addEventListener("error", function () {
         console.error("Photo failed to load: assets/photos/" + photo.file + " (check the file name in content.js)");
         img.remove(); placeholderTile(frame);
