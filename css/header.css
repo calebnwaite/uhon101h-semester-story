@@ -1,0 +1,8 @@
+.site-header {
+  display: flex; align-items: center; gap: 12px; padding: 12px 18px;
+  background: #1E1E1E; color: #F3EBDD; border-bottom: 3px solid #D00000;
+  position: relative; z-index: 1;
+}
+.site-header img { width: 40px; height: 40px; flex: none; display: block; }
+.site-header .site-title { font: 18px Georgia, serif; line-height: 1.2; }
+.site-header .site-sub { font: 12px system-ui, sans-serif; opacity: .85; }
